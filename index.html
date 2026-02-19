@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg custom-navbar px-4">
+    <div class="container-fluid">
+
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center text-white fw-bold" href="#">
+        <span class="logo-icon me-2"><img src="./image/logo.png" style="width: 50px; height: 50px;"></span> Planto.
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarContent">
+        <span class="bi bi-list fs-2 text-white"></span>
+      </button>
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarContent">
+
+        <ul class="navbar-nav mb-2 mb-lg-0 text-center">
+
+          <li class="nav-item">
+            <a class="nav-link text-white px-3" href="#">Home</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-white px-3" href="#" data-bs-toggle="dropdown">
+              Plant Type
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Indoor</a></li>
+              <li><a class="dropdown-item" href="#">Outdoor</a></li>
+              <li><a class="dropdown-item" href="#">Succulents</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-white px-3" href="#">More</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-white px-3" href="#">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+
+  
+      <!-- NAVBAR RIGHT ICONS -->
+      <div class="d-flex align-items-center gap-3 text-white position-relative">
+        <i class="bi bi-search fs-5" id="searchBtn"></i>
+
+        <div class="position-relative">
+          <i class="bi bi-bag fs-5" id="cartBtn" style="cursor:pointer;"></i>
+          <span class="cart-count-badge" id="cartCount">0</span>
+        </div>
+      </div>
+
+
+    </div>
+
+
+    <!-- SEARCH FULL SCREEN -->
+    <div class="search-overlay-ui" id="searchOverlay">
+      <div class="search-box-ui">
+        <span class="close-search-ui" id="closeSearch">&times;</span>
+        <input type="text" placeholder="Search your plant...">
+      </div>
+    </div>
+
+    <div class="cart-bg-overlay" id="cartOverlay"></div>
+
+    <div class="cart-panel-ui" id="cartPanel">
+
+      <div class="cart-header-ui">
+        <h5>Your Cart</h5>
+        <span class="close-cart-ui" id="closeCart">&times;</span>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="cart-total-ui">
+        <hr>
+        <h6>Total: ₹ <span id="cartTotal">0</span></h6>
+
+        <button class="clear-btn-ui mt-2" id="clearCart">Clear All</button>
+        <button class="buy-btn-ui mt-2">Proceed To Payment</button>
+      </div>
+
+    </div>
+
+  </nav>
+
+
+
+
+
+  <div class="looks">
+    <section class="hero container">
+      <div class="row align-items-center">
+
+        <!-- LEFT -->
+        <div class="col-lg-7">
+          <h1>Breath Natural</h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua.</p>
+
+          <div class="mt-4 d-flex gap-3">
+            <button class="btn btn-outline-custom">Explore</button>
+            <button class="btn btn-outline-light rounded-circle">
+              ▶
+            </button>
+          </div>
+
+          <!-- Review -->
+          <div class="glass-card review-box mt-5">
+            <h6>Alina Patel <br /> ⭐⭐⭐⭐</h6>
+            <small>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</small>
+          </div>
+
+        </div>
+
+        <div class="col-lg-5 mt-5 mt-lg-0 d-flex justify-content-center">
+          <div class="glass-card custom-card text-center">
+
+            <!-- Top Cover Design -->
+            <div class="card-top-design"></div>
+
+            <!-- Slider Start -->
+            <div id="plantSlider" class="carousel slide" data-bs-ride="carousel">
+
+              <div class="carousel-inner">
+
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                  <img src="./image/image1.png" class="img-fluid mb-3 slider-img">
+                  <small class="text-white d-block">Trendy House Plant</small>
+                  <h4>Calathea Plant</h4>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                  <img src="./image/image1.png" class="img-fluid mb-3 slider-img">
+                  <small class="text-white d-block">Indoor Favorite</small>
+                  <h4>Snake Plant</h4>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                  <img src="./image/image1.png" class="img-fluid mb-3 slider-img">
+                  <small class="text-white d-block">Air Purifier</small>
+                  <h4>Peace Lily</h4>
+                </div>
+
+              </div>
+
+              <!-- Controls -->
+              <button class="carousel-control-prev" type="button" data-bs-target="#plantSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+
+              <button class="carousel-control-next" type="button" data-bs-target="#plantSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+
+            </div>
+
+            <button class="btn btn-outline-custom mt-3 buy-btn d-block text-start">
+              Buy Now
+            </button>
+
+            <div class="carousel-indicators mt-3">
+              <button type="button" data-bs-target="#plantSlider" data-bs-slide-to="0" class="active"></button>
+              <button type="button" data-bs-target="#plantSlider" data-bs-slide-to="1"></button>
+              <button type="button" data-bs-target="#plantSlider" data-bs-slide-to="2"></button>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+
+    <!-- TRENDY SECTION -->
+    <div class="container">
+      <h2 class="section-title">Our Trendy plants</h2>
+
+      <div class="big-product mb-5">
+        <div class="row align-items-center">
+
+          <div class="col-md-5">
+            <img src="./image/image2.png" class="product-img">
+          </div>
+
+          <div class="col-md-7">
+            <h3>For Small Desk Ai Plant</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+            <div class="price">Rs. 599/-</div>
+            <button class="btn btn-outline-custom mt-3">Buy Now</button>
+            <button class="cart-btn add-to-cart" data-name="Calathea Plant" data-price="309"
+              data-img="./image/image2.png">
+              <i class="bi bi-bag"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <!-- SECOND BIG GLASS PRODUCT -->
+    <section class="container">
+
+      <div class="long-glass-card position-relative">
+
+        <div class="row align-items-center">
+
+          <!-- LEFT CONTENT -->
+          <div class="col-lg-7 text-white p-5">
+            <h3>For Small Desk Ai Plant</h3>
+            <p class="mt-3">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+              sed do eiusmod tempor incididunt ut labore et dolore magna aliqua
+            </p>
+
+            <h4 class="mt-3">Rs. 599/-</h4>
+
+            <div class="mt-3 d-flex gap-3">
+              <button class="btn btn-outline-light rounded-pill px-4">
+                Buy Now
+              </button>
+
+              <button class="cart-btn add-to-cart" data-name="Calathea Plant" data-price="309"
+                data-img="./image/image2.png">
+                <i class="bi bi-bag"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT IMAGE -->
+          <div class="col-lg-5 text-center">
+            <img src="./image/image3.png" class="plant-img">
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+  </div>
+
+
+
+
+  <section class="review-section py-5">
+
+    <div class="container">
+
+      <!-- Section Title -->
+      <div class="text-center mb-5">
+        <h2 class="review-title">Customer Review</h2>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="review-card">
+            <h5 class="mb-1">Maln Josi</h5>
+            <div class="stars mb-3">★★★★★</div>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+              sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Ut enim ad minim veniam,
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="review-card text-center">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="profile-img mb-2">
+            <h5 class="mb-1">Alina Thakur</h5>
+            <div class="stars mb-3">★★★★★</div>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+              sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Ut enim ad minim veniam,
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-lg-4 col-md-6 mx-auto">
+          <div class="review-card text-center">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="profile-img mb-2">
+            <h5 class="mb-1">Max Makvana</h5>
+            <div class="stars mb-3">★★★★★</div>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+              sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Ut enim ad minim veniam,
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="top-selling py-5">
+    <div class="container">
+
+      <!-- Heading -->
+      <div class="text-center mb-5">
+        <h2 class="section-title">Our Top Selling</h2>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+
+        <!-- Card 1 -->
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <div class="plant-card">
+            <div class="plant-img">
+              <img src="./image/image1.png" class="img-fluid" alt="">
+            </div>
+            <div class="plant-content">
+              <h5>Calathea plant</h5>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+              <div class="price-row">
+                <span>Rs. 309/-</span>
+                <!-- <button class="cart-btn"><i class="bi bi-bag"></i></button> -->
+                <button class="cart-btn add-to-cart" data-name="Calathea Plant" data-price="309"
+                  data-img="./image/image1.png">
+                  <i class="bi bi-bag"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duplicate Cards -->
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <div class="plant-card">
+            <div class="plant-img">
+              <img src="./image/image2.png" class="img-fluid" alt="">
+            </div>
+            <div class="plant-content">
+              <h5>Calathea plant</h5>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+              <div class="price-row">
+                <span>Rs. 309/-</span>
+                <button class="cart-btn add-to-cart" data-name="Calathea Plant" data-price="309"
+                  data-img="./image/image2.png">
+                  <i class="bi bi-bag"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <div class="plant-card">
+            <div class="plant-img">
+              <img src="./image/image3.png" class="img-fluid" alt="">
+            </div>
+            <div class="plant-content">
+              <h5>Calathea plant</h5>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+              <div class="price-row">
+                <span>Rs. 309/-</span>
+                <button class="cart-btn add-to-cart" data-name="Calathea Plant" data-price="309"
+                  data-img="./image/image3.png">
+                  <i class="bi bi-bag"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Second Row -->
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <div class="plant-card">
+            <div class="plant-img">
+              <img src="./image/image5.png" class="img-fluid" alt="">
+            </div>
+            <div class="plant-content">
+              <h5>Calathea plant</h5>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+              <div class="price-row">
+                <span>Rs. 309/-</span>
+                <button class="cart-btn add-to-cart" data-name="Calathea Plant" data-price="309"
+                  data-img="./image/image5.png">
+                  <i class="bi bi-bag"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <div class="plant-card">
+            <div class="plant-img">
+              <img src="./image/image6.png" class="img-fluid" alt="">
+            </div>
+            <div class="plant-content">
+              <h5>Calathea plant</h5>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+              <div class="price-row">
+                <span>Rs. 309/-</span>
+                <button class="cart-btn add-to-cart" data-name="Calathea Plant" data-price="309"
+                  data-img="./image/image6.png">
+                  <i class="bi bi-bag"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 d-flex justify-content-center">
+          <div class="plant-card">
+            <div class="plant-img">
+              <img src="./image/image7.png" class="img-fluid" alt="">
+            </div>
+            <div class="plant-content">
+              <h5>Calathea plant</h5>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+              <div class="price-row">
+                <span>Rs. 309/-</span>
+                <button class="cart-btn add-to-cart" data-name="Calathea Plant" data-price="309"
+                  data-img="./image/image7.png">
+                  <i class="bi bi-bag"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="o2-hero-wrapper">
+    <div class="container text-center">
+
+      <h2 class="o2-heading-title">Our Best O2</h2>
+
+      <div id="o2PlantSlider" class="carousel slide carousel-fade position-relative">
+
+        <div class="carousel-inner o2-card-box">
+
+          <!-- SLIDE 1 -->
+          <div class="carousel-item active">
+            <div class="row align-items-center">
+              <div class="col-lg-5 text-center">
+                <img src="./image/image4.png" class="o2-img-style">
+              </div>
+              <div class="col-lg-7 text-white text-start o2-content-box">
+                <h4>Small And Best O2 Plants</h4>
+                <p class="mt-3">Fresh indoor plants that purify your air naturally.</p>
+                <button class="o2-btn-explore mt-3">Explore</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 2 -->
+          <div class="carousel-item">
+            <div class="row align-items-center">
+              <div class="col-lg-5 text-center">
+                <img src="./image/image1.png" class="o2-img-style">
+              </div>
+              <div class="col-lg-7 text-white text-start o2-content-box">
+                <h4>Premium Green Collection</h4>
+                <p class="mt-3">Bring nature inside your home beautifully.</p>
+                <button class="o2-btn-explore mt-3">Explore</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 3 -->
+          <div class="carousel-item">
+            <div class="row align-items-center">
+              <div class="col-lg-5 text-center">
+                <img src="image/image2.png" class="o2-img-style">
+              </div>
+              <div class="col-lg-7 text-white text-start o2-content-box">
+                <h4>Natural Air Purifier</h4>
+                <p class="mt-3">Best choice for clean and healthy lifestyle.</p>
+                <button class="o2-btn-explore mt-3">Explore</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 4 -->
+          <div class="carousel-item">
+            <div class="row align-items-center">
+              <div class="col-lg-5 text-center">
+                <img src="./image/image3.png" class="o2-img-style">
+              </div>
+              <div class="col-lg-7 text-white text-start o2-content-box">
+                <h4>Eco Friendly Plants</h4>
+                <p class="mt-3">Make your space fresh and positive.</p>
+                <button class="o2-btn-explore mt-3">Explore</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- GLOBAL NAVIGATION -->
+        <div class="o2-nav-global">
+
+          <button class="o2-arrow-btn" data-bs-target="#o2PlantSlider" data-bs-slide="prev">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+
+          <span class="o2-counter-text">
+            <span id="o2CurrentSlide">01</span> / 04
+          </span>
+
+          <button class="o2-arrow-btn" data-bs-target="#o2PlantSlider" data-bs-slide="next">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+
+        </div>
+
+        <!-- INDICATORS -->
+        <div class="carousel-indicators o2-indicators">
+          <button type="button" data-bs-target="#o2PlantSlider" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#o2PlantSlider" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#o2PlantSlider" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#o2PlantSlider" data-bs-slide-to="3"></button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <footer class="footer-section">
+    <div class="container">
+
+      <div class="row">
+
+        <!-- LEFT -->
+        <div class="col-md-4">
+          <div class="footer-logo"><img src="./image/logo.png" height="50px" width="50px"> Planto.</div>
+          <p class="footer-text mt-3">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+            sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          </p>
+
+          <div class="social-links mt-4">
+            <span>FB</span>
+            <span>TW</span>
+            <span>LI</span>
+          </div>
+        </div>
+
+        <!-- CENTER -->
+        <div class="col-md-4 footer-links">
+          <h5>Quick Link’s</h5>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Plant Type’s</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col-md-4 footer-links">
+          <h5>For Every Update’s</h5>
+
+          <div class="subscribe-box mt-3">
+            <input type="email" id="emailInput" placeholder="Enter Email...">
+            <button onclick="subscribe()">SUBSCRIBE</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom text-center">
+        Planto © All right reserve
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+
+    /* SEARCH */
+    const searchBtn = document.getElementById("searchBtn");
+    const searchOverlay = document.getElementById("searchOverlay");
+    const closeSearch = document.getElementById("closeSearch");
+
+    searchBtn.onclick = () => {
+      searchOverlay.classList.add("active");
+    }
+
+    closeSearch.onclick = () => {
+      searchOverlay.classList.remove("active");
+    }
+
+    /* CART */
+
+
+  </script>
+  <script>
+    function subscribe() {
+      const email = document.getElementById("emailInput").value;
+
+      if (email === "") {
+        alert("Please enter your email");
+        return;
+      }
+
+      alert("Subscribed successfully!");
+    }
+  </script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const slider = document.getElementById('o2PlantSlider');
+    const currentSlide = document.getElementById('o2CurrentSlide');
+
+    slider.addEventListener('slid.bs.carousel', function (event) {
+      let index = event.to + 1;
+      currentSlide.textContent = index < 10 ? "0" + index : index;
+    });
+
+  </script>
+
+
+
+ <script>
+
+let cart = [];
+
+const cartPanel = document.getElementById("cartPanel");
+const cartOverlay = document.getElementById("cartOverlay");
+const cartBtn = document.getElementById("cartBtn");
+const closeCart = document.getElementById("closeCart");
+const cartItemsContainer = document.getElementById("cartItems");
+const cartCount = document.getElementById("cartCount");
+const cartTotal = document.getElementById("cartTotal");
+const clearCartBtn = document.getElementById("clearCart");
+
+/* OPEN CART */
+cartBtn.onclick = () => openCart();
+function openCart(){
+  cartPanel.classList.add("active");
+  cartOverlay.classList.add("active");
+}
+
+/* CLOSE CART */
+function closeCartPanel(){
+  cartPanel.classList.remove("active");
+  cartOverlay.classList.remove("active");
+}
+closeCart.onclick = closeCartPanel;
+cartOverlay.onclick = closeCartPanel;
+
+/* ADD TO CART */
+document.querySelectorAll(".add-to-cart").forEach(button => {
+  button.addEventListener("click", function(){
+
+    const name = this.dataset.name;
+    const price = parseInt(this.dataset.price);
+    const img = this.dataset.img;
+
+    const existing = cart.find(item => item.name === name);
+
+    if(existing){
+      existing.qty += 1;
+    } else {
+      cart.push({ name, price, img, qty:1 });
+    }
+
+    updateCart();
+    openCart();
+  });
+});
+
+/* UPDATE CART */
+function updateCart(){
+
+  cartItemsContainer.innerHTML = "";
+  let total = 0;
+  let totalQty = 0;
+
+  cart.forEach((item,index)=>{
+
+    total += item.price * item.qty;
+    totalQty += item.qty;
+
+    cartItemsContainer.innerHTML += `
+      <div class="cart-item-ui">
+        <img src="${item.img}">
+        <div class="flex-grow-1">
+          <h6>${item.name}</h6>
+          <p>₹ ${item.price}</p>
+
+          <div class="qty-control">
+            <button onclick="decreaseQty(${index})">-</button>
+            <span>${item.qty}</span>
+            <button onclick="increaseQty(${index})">+</button>
+            <button onclick="removeItem(${index})" class="remove-btn">✕</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  cartCount.innerText = totalQty;
+  cartTotal.innerText = total;
+}
+
+/* INCREASE */
+function increaseQty(index){
+  cart[index].qty++;
+  updateCart();
+}
+
+/* DECREASE */
+function decreaseQty(index){
+  if(cart[index].qty > 1){
+    cart[index].qty--;
+  } else {
+    cart.splice(index,1);
+  }
+  updateCart();
+}
+
+/* REMOVE SINGLE */
+function removeItem(index){
+  cart.splice(index,1);
+  updateCart();
+}
+
+/* CLEAR ALL */
+clearCartBtn.onclick = function(){
+  cart = [];
+  updateCart();
+};
+
+/* PAYMENT */
+document.querySelector(".buy-btn-ui").onclick = function(){
+  if(cart.length === 0){
+    alert("Cart Empty!");
+  } else {
+    alert("Payment Successful 🎉");
+    cart = [];
+    updateCart();
+    closeCartPanel();
+  }
+};
+
+
+document.getElementById("clearCart").onclick = () => {
+  cart = [];
+  updateCart();
+};
+
+</script>
+
+
+</body>
+
+</html>
